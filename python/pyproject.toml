@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wellfriend-document-sdk"
+version = "1.0.0"
+description = "Python SDK for the Wellfriend document API: PDF and image tools, pipelines, uploads, downloads and webhooks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Wellfriend" }]
+keywords = ["wellfriend", "pdf", "document", "ocr", "compress", "sdk", "api"]
+dependencies = ["httpx>=0.27,<1"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Framework :: AsyncIO",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+ed25519 = ["cryptography>=42"]
+
+[project.urls]
+Homepage = "https://wellfriend.dev"
+Documentation = "https://wellfriend.dev/docs/sdk-cli/python"
+Changelog = "https://github.com/wellfriend1/wellfriend-sdk/blob/main/python/CHANGELOG.md"
+Repository = "https://github.com/wellfriend1/wellfriend-sdk"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wellfriend"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/wellfriend", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the real API (needs WELLFRIEND_API_KEY or the test key file)"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src/wellfriend"]

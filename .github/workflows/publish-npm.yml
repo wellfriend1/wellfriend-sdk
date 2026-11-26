@@ -1,0 +1,59 @@
+# Publishes wellfriend-document-sdk to npm with npm trusted publishing (OIDC):
+# no npm token is stored anywhere. Configure the trusted publisher on npmjs.com
+# (package settings → Trusted publishing → GitHub Actions, repository
+# cybernew121/wellfriend-sdk, workflow publish-npm.yml, environment npm) first.
+name: Publish npm
+
+on:
+  push:
+    tags: ["typescript/v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm with trusted publishing (11.5.1 or later)
+        run: npm install --global npm@11.6.2
+      - name: Version matches the tag
+        working-directory: typescript
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$REF_TYPE" = "tag" ] && [ "$REF_NAME" != "typescript/v$version" ]; then
+            echo "::error::Tag $REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Check the package
+        working-directory: typescript
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm pack --dry-run
+      - name: Publish (tag latest, with provenance)
+        working-directory: typescript
+        env:
+          WELLFRIEND_RELEASE_PUBLISH: "1"
+        run: WELLFRIEND_RELEASE_VERSION="$RELEASE_VERSION" npm publish --provenance --access public --tag latest

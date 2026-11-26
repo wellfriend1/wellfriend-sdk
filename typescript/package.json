@@ -1,0 +1,53 @@
+{
+  "name": "wellfriend-document-sdk",
+  "version": "1.0.0",
+  "description": "The Wellfriend document API for Node.js: every PDF and image tool as one typed call, pipelines, uploads, webhooks and the wellfriend command line.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./embed": {
+      "import": { "types": "./dist/esm/embed.d.ts", "default": "./dist/esm/embed.js" },
+      "require": { "types": "./dist/cjs/embed.d.ts", "default": "./dist/cjs/embed.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "wellfriend": "./dist/esm/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/sdk.test.mjs test/cli.test.mjs",
+    "test:live": "node --test test/live.test.mjs",
+    "prepack": "node scripts/build.mjs",
+    "prepublishOnly": "node ../scripts/release-publish-guard.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "5.9.3"
+  },
+  "homepage": "https://wellfriend.dev/docs/sdk-cli/typescript",
+  "keywords": ["wellfriend", "pdf", "document", "ocr", "compress", "convert", "sdk", "api", "cli"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wellfriend1/wellfriend-sdk.git",
+    "directory": "typescript"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

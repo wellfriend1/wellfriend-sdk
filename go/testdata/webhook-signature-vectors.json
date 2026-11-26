@@ -1,0 +1,208 @@
+{
+  "$comment": "Fixed cross-language webhook signature vectors. Every Wellfriend verifier (TypeScript, Python and Go SDKs, the Go and Next.js delivery engines) must pass every vector. Do not regenerate: these values are the contract. 'now' is Unix seconds. 'expect' is valid, invalid or expired.",
+  "schemaVersion": 1,
+  "toleranceSeconds": 300,
+  "secretEncoding": "whsec_ followed by the base64 (RFC 4648 section 4) encoding of 32 random bytes. Verifiers also accept the unpadded base64url alphabet used by endpoints created before 2026-10-15; both decode to the same key bytes.",
+  "standardWebhooks": {
+    "headers": [
+      "webhook-id",
+      "webhook-timestamp",
+      "webhook-signature"
+    ],
+    "signedContent": "{webhook-id}.{webhook-timestamp}.{raw body}",
+    "key": "base64-decoded bytes after the whsec_ prefix",
+    "signature": "v1,<base64 HMAC-SHA256>, space-separated when several",
+    "vectors": [
+      {
+        "name": "standard-webhooks-specification-example",
+        "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+        "id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+        "timestamp": "1614265330",
+        "body": "{\"test\": 2432232314}",
+        "signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=",
+        "now": 1614265330,
+        "expect": "valid"
+      },
+      {
+        "name": "standard-base64-secret",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056612,
+        "expect": "valid"
+      },
+      {
+        "name": "base64url-secret-from-older-endpoints-signs-identically",
+        "secret": "whsec_-__-fT4_AAECAwT7_wUGBwgJ-gsMDQ4P-__-EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056600,
+        "expect": "valid"
+      },
+      {
+        "name": "multiple-signatures-one-valid",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056600,
+        "expect": "valid"
+      },
+      {
+        "name": "tampered-body",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":3},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056600,
+        "expect": "invalid"
+      },
+      {
+        "name": "wrong-message-id",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_other",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056600,
+        "expect": "invalid"
+      },
+      {
+        "name": "unsupported-signature-version",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1a,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056600,
+        "expect": "invalid"
+      },
+      {
+        "name": "timestamp-older-than-tolerance",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056901,
+        "expect": "expired"
+      },
+      {
+        "name": "timestamp-newer-than-tolerance",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056299,
+        "expect": "expired"
+      },
+      {
+        "name": "timestamp-at-tolerance-boundary",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "id": "evt_2Q7mVx",
+        "timestamp": "1792056600",
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "signature": "v1,hdMx9wz7+Y3mLTZnwkK8yg0pkSUannzmV5GhI018HPg=",
+        "now": 1792056900,
+        "expect": "valid"
+      }
+    ]
+  },
+  "legacyV1": {
+    "headers": [
+      "Wellfriend-Signature",
+      "Wellfriend-Timestamp",
+      "Content-Digest",
+      "Wellfriend-Event-Id",
+      "Wellfriend-Delivery-Id",
+      "Wellfriend-Attempt"
+    ],
+    "signedContent": "METHOD\npath?query\nContent-Digest\nWellfriend-Timestamp\nWellfriend-Event-Id\nWellfriend-Delivery-Id\nWellfriend-Attempt",
+    "key": "UTF-8 bytes of the whole secret string, including whsec_",
+    "signature": "v1=<lowercase hex HMAC-SHA256>",
+    "vectors": [
+      {
+        "name": "legacy-base64url-secret",
+        "secret": "whsec_-__-fT4_AAECAwT7_wUGBwgJ-gsMDQ4P-__-EBESExQV",
+        "method": "POST",
+        "path": "/hooks/wellfriend?tenant=a%2Fb",
+        "timestamp": "2026-10-15T09:30:00.000Z",
+        "eventId": "evt_2Q7mVx",
+        "deliveryId": "whdel_5Tq8Pz",
+        "attempt": 3,
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "contentDigest": "sha-256=:3EtP5tgVUinVPMbWTEC4V8a4u3VXjcJo2if8JUWnFj8=:",
+        "signature": "v1=fcdb9a2191825c6deadc330de9efdb88759a68000708e8505e7a78f3dac2fa45",
+        "now": 1792056605,
+        "expect": "valid"
+      },
+      {
+        "name": "legacy-base64-secret",
+        "secret": "whsec_+//+fT4/AAECAwT7/wUGBwgJ+gsMDQ4P+//+EBESExQV",
+        "method": "POST",
+        "path": "/hooks/wellfriend?tenant=a%2Fb",
+        "timestamp": "2026-10-15T09:30:00.000Z",
+        "eventId": "evt_2Q7mVx",
+        "deliveryId": "whdel_5Tq8Pz",
+        "attempt": 3,
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "contentDigest": "sha-256=:3EtP5tgVUinVPMbWTEC4V8a4u3VXjcJo2if8JUWnFj8=:",
+        "signature": "v1=36d3caf8ac6f07040bf7e0f8c2f65089f8b9ca911b8f7fa66f50b8fa78bbf057",
+        "now": 1792056600,
+        "expect": "valid"
+      },
+      {
+        "name": "legacy-tampered-body",
+        "secret": "whsec_-__-fT4_AAECAwT7_wUGBwgJ-gsMDQ4P-__-EBESExQV",
+        "method": "POST",
+        "path": "/hooks/wellfriend?tenant=a%2Fb",
+        "timestamp": "2026-10-15T09:30:00.000Z",
+        "eventId": "evt_2Q7mVx",
+        "deliveryId": "whdel_5Tq8Pz",
+        "attempt": 3,
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":3},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "contentDigest": "sha-256=:3EtP5tgVUinVPMbWTEC4V8a4u3VXjcJo2if8JUWnFj8=:",
+        "signature": "v1=fcdb9a2191825c6deadc330de9efdb88759a68000708e8505e7a78f3dac2fa45",
+        "now": 1792056600,
+        "expect": "invalid"
+      },
+      {
+        "name": "legacy-wrong-attempt",
+        "secret": "whsec_-__-fT4_AAECAwT7_wUGBwgJ-gsMDQ4P-__-EBESExQV",
+        "method": "POST",
+        "path": "/hooks/wellfriend?tenant=a%2Fb",
+        "timestamp": "2026-10-15T09:30:00.000Z",
+        "eventId": "evt_2Q7mVx",
+        "deliveryId": "whdel_5Tq8Pz",
+        "attempt": 4,
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "contentDigest": "sha-256=:3EtP5tgVUinVPMbWTEC4V8a4u3VXjcJo2if8JUWnFj8=:",
+        "signature": "v1=fcdb9a2191825c6deadc330de9efdb88759a68000708e8505e7a78f3dac2fa45",
+        "now": 1792056600,
+        "expect": "invalid"
+      },
+      {
+        "name": "legacy-expired",
+        "secret": "whsec_-__-fT4_AAECAwT7_wUGBwgJ-gsMDQ4P-__-EBESExQV",
+        "method": "POST",
+        "path": "/hooks/wellfriend?tenant=a%2Fb",
+        "timestamp": "2026-10-15T09:30:00.000Z",
+        "eventId": "evt_2Q7mVx",
+        "deliveryId": "whdel_5Tq8Pz",
+        "attempt": 3,
+        "body": "{\"data\":{\"documentId\":\"doc_8kq2W1\",\"versionId\":\"ver_3Jx9Lm\",\"versionNumber\":2},\"datacontenttype\":\"application/json\",\"id\":\"evt_2Q7mVx\",\"source\":\"wellfriend://workspaces/ws_7Hq2Lm4Xc9\",\"specversion\":\"1.0\",\"subject\":\"doc_8kq2W1\",\"time\":\"2026-10-15T09:30:00.000Z\",\"type\":\"com.wellfriend.document.version.created.v2\",\"wellfriend\":{\"occurred_at\":\"2026-10-15T09:30:00.000Z\",\"resource_revision\":2,\"sequence\":\"41\"}}",
+        "contentDigest": "sha-256=:3EtP5tgVUinVPMbWTEC4V8a4u3VXjcJo2if8JUWnFj8=:",
+        "signature": "v1=fcdb9a2191825c6deadc330de9efdb88759a68000708e8505e7a78f3dac2fa45",
+        "now": 1792056901,
+        "expect": "expired"
+      }
+    ]
+  }
+}

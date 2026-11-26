@@ -1,0 +1,1391 @@
+{
+  "generator": "scripts/sdk/generate-rust.mjs",
+  "handwritten": [
+    "tools.run",
+    "tools.start",
+    "tools.request",
+    "pipeline",
+    "pipeline.run",
+    "pipeline.quote",
+    "workflows.define",
+    "document_operations.wait",
+    "workflow_runs.wait",
+    "webhooks.verify",
+    "verify_webhook",
+    "quote"
+  ],
+  "operations": [
+    {
+      "operationId": "platform.capabilities.list",
+      "namespace": "platform",
+      "method": "capabilities_list",
+      "http": "GET /api/v2/capabilities",
+      "stream": "capabilities_stream"
+    },
+    {
+      "operationId": "pricing.quote",
+      "namespace": "pricing",
+      "method": "quote",
+      "http": "POST /api/v2/quote"
+    },
+    {
+      "operationId": "workflows.validate",
+      "namespace": "workflows",
+      "method": "validate",
+      "http": "POST /api/v2/workflows/validate"
+    },
+    {
+      "operationId": "workflows.create",
+      "namespace": "workflows",
+      "method": "create",
+      "http": "POST /api/v2/workflows"
+    },
+    {
+      "operationId": "workflows.list",
+      "namespace": "workflows",
+      "method": "list",
+      "http": "GET /api/v2/workflows",
+      "stream": "stream"
+    },
+    {
+      "operationId": "workflows.get",
+      "namespace": "workflows",
+      "method": "get",
+      "http": "GET /api/v2/workflows/{workflowId}"
+    },
+    {
+      "operationId": "workflows.update",
+      "namespace": "workflows",
+      "method": "update",
+      "http": "PATCH /api/v2/workflows/{workflowId}"
+    },
+    {
+      "operationId": "workflows.publish",
+      "namespace": "workflows",
+      "method": "publish",
+      "http": "POST /api/v2/workflows/{workflowId}/publish"
+    },
+    {
+      "operationId": "webhooks.verify",
+      "namespace": "webhooks",
+      "method": "verify_remote",
+      "http": "POST /api/v2/webhooks/verify"
+    },
+    {
+      "operationId": "webhooks.endpoints.create",
+      "namespace": "webhooks",
+      "method": "endpoints_create",
+      "http": "POST /api/v2/webhook-endpoints"
+    },
+    {
+      "operationId": "webhooks.endpoints.list",
+      "namespace": "webhooks",
+      "method": "endpoints_list",
+      "http": "GET /api/v2/webhook-endpoints",
+      "stream": "endpoints_stream"
+    },
+    {
+      "operationId": "webhooks.endpoints.get",
+      "namespace": "webhooks",
+      "method": "endpoints_get",
+      "http": "GET /api/v2/webhook-endpoints/{endpointId}"
+    },
+    {
+      "operationId": "webhooks.endpoints.update",
+      "namespace": "webhooks",
+      "method": "endpoints_update",
+      "http": "PATCH /api/v2/webhook-endpoints/{endpointId}"
+    },
+    {
+      "operationId": "webhooks.endpoints.delete",
+      "namespace": "webhooks",
+      "method": "endpoints_delete",
+      "http": "DELETE /api/v2/webhook-endpoints/{endpointId}"
+    },
+    {
+      "operationId": "webhooks.endpoints.test",
+      "namespace": "webhooks",
+      "method": "endpoints_test",
+      "http": "POST /api/v2/webhook-endpoints/{endpointId}/test"
+    },
+    {
+      "operationId": "webhooks.deliveries.list",
+      "namespace": "webhooks",
+      "method": "deliveries_list",
+      "http": "GET /api/v2/webhook-deliveries",
+      "stream": "deliveries_stream"
+    },
+    {
+      "operationId": "webhooks.deliveries.replay",
+      "namespace": "webhooks",
+      "method": "deliveries_replay",
+      "http": "POST /api/v2/webhook-deliveries/{deliveryId}/replay"
+    },
+    {
+      "operationId": "webhooks.endpoints.rotate-secret",
+      "namespace": "webhooks",
+      "method": "endpoints_rotate_secret",
+      "http": "POST /api/v2/webhook-endpoints/{endpointId}/rotate-secret"
+    },
+    {
+      "operationId": "webhooks.endpoints.replay",
+      "namespace": "webhooks",
+      "method": "endpoints_replay",
+      "http": "POST /api/v2/webhook-endpoints/{endpointId}/replay"
+    },
+    {
+      "operationId": "webhooks.endpoints.insights",
+      "namespace": "webhooks",
+      "method": "endpoints_insights",
+      "http": "GET /api/v2/webhook-endpoints/{endpointId}/insights"
+    },
+    {
+      "operationId": "webhooks.deliveries.get",
+      "namespace": "webhooks",
+      "method": "deliveries_get",
+      "http": "GET /api/v2/webhook-deliveries/{deliveryId}"
+    },
+    {
+      "operationId": "documents.create",
+      "namespace": "documents",
+      "method": "create",
+      "http": "POST /api/v2/documents"
+    },
+    {
+      "operationId": "documents.list",
+      "namespace": "documents",
+      "method": "list",
+      "http": "GET /api/v2/documents",
+      "stream": "stream"
+    },
+    {
+      "operationId": "documents.get",
+      "namespace": "documents",
+      "method": "get",
+      "http": "GET /api/v2/documents/{documentId}"
+    },
+    {
+      "operationId": "uploads.create",
+      "namespace": "uploads",
+      "method": "create",
+      "http": "POST /api/v2/uploads"
+    },
+    {
+      "operationId": "uploads.get",
+      "namespace": "uploads",
+      "method": "get",
+      "http": "GET /api/v2/uploads/{uploadId}"
+    },
+    {
+      "operationId": "uploads.abort",
+      "namespace": "uploads",
+      "method": "abort",
+      "http": "DELETE /api/v2/uploads/{uploadId}"
+    },
+    {
+      "operationId": "uploads.parts.put",
+      "namespace": "uploads",
+      "method": "parts_put",
+      "http": "PUT /api/v2/uploads/{uploadId}/parts/{index}"
+    },
+    {
+      "operationId": "uploads.complete",
+      "namespace": "uploads",
+      "method": "complete",
+      "http": "POST /api/v2/uploads/{uploadId}/complete"
+    },
+    {
+      "operationId": "document-operations.create",
+      "namespace": "document_operations",
+      "method": "create",
+      "http": "POST /api/v2/document-operations"
+    },
+    {
+      "operationId": "document-operations.get",
+      "namespace": "document_operations",
+      "method": "get",
+      "http": "GET /api/v2/document-operations/{operationId}"
+    },
+    {
+      "operationId": "document-operations.outputs",
+      "namespace": "document_operations",
+      "method": "outputs",
+      "http": "GET /api/v2/document-operations/{operationId}/outputs"
+    },
+    {
+      "operationId": "secure-links.create",
+      "namespace": "secure_links",
+      "method": "create",
+      "http": "POST /api/v2/secure-links"
+    },
+    {
+      "operationId": "secure-links.list",
+      "namespace": "secure_links",
+      "method": "list",
+      "http": "GET /api/v2/secure-links"
+    },
+    {
+      "operationId": "secure-links.get",
+      "namespace": "secure_links",
+      "method": "get",
+      "http": "GET /api/v2/secure-links/{linkId}"
+    },
+    {
+      "operationId": "secure-links.update",
+      "namespace": "secure_links",
+      "method": "update",
+      "http": "PATCH /api/v2/secure-links/{linkId}"
+    },
+    {
+      "operationId": "secure-links.revoke",
+      "namespace": "secure_links",
+      "method": "revoke",
+      "http": "POST /api/v2/secure-links/{linkId}/revoke"
+    },
+    {
+      "operationId": "secure-links.version",
+      "namespace": "secure_links",
+      "method": "version",
+      "http": "POST /api/v2/secure-links/{linkId}/version"
+    },
+    {
+      "operationId": "secure-links.recipients.list",
+      "namespace": "secure_links",
+      "method": "recipients_list",
+      "http": "GET /api/v2/secure-links/{linkId}/recipients"
+    },
+    {
+      "operationId": "secure-links.recipients.add",
+      "namespace": "secure_links",
+      "method": "recipients_add",
+      "http": "POST /api/v2/secure-links/{linkId}/recipients"
+    },
+    {
+      "operationId": "secure-links.password",
+      "namespace": "secure_links",
+      "method": "password",
+      "http": "POST /api/v2/secure-links/{linkId}/password"
+    },
+    {
+      "operationId": "secure-links.sessions.list",
+      "namespace": "secure_links",
+      "method": "sessions_list",
+      "http": "GET /api/v2/secure-links/{linkId}/sessions"
+    },
+    {
+      "operationId": "secure-links.sessions.revoke",
+      "namespace": "secure_links",
+      "method": "sessions_revoke",
+      "http": "POST /api/v2/secure-links/{linkId}/sessions/{sessionId}/revoke"
+    },
+    {
+      "operationId": "secure-links.analytics",
+      "namespace": "secure_links",
+      "method": "analytics",
+      "http": "GET /api/v2/secure-links/{linkId}/analytics"
+    },
+    {
+      "operationId": "workflow-runs.create",
+      "namespace": "workflow_runs",
+      "method": "create",
+      "http": "POST /api/v2/workflows/{workflowId}/runs"
+    },
+    {
+      "operationId": "workflow-runs.get",
+      "namespace": "workflow_runs",
+      "method": "get",
+      "http": "GET /api/v2/workflow-runs/{runId}"
+    },
+    {
+      "operationId": "workflow-runs.cancel",
+      "namespace": "workflow_runs",
+      "method": "cancel",
+      "http": "POST /api/v2/workflow-runs/{runId}/cancel"
+    },
+    {
+      "operationId": "workflow-runs.replay",
+      "namespace": "workflow_runs",
+      "method": "replay",
+      "http": "POST /api/v2/workflow-runs/{runId}/replay"
+    },
+    {
+      "operationId": "workflow-approvals.decide",
+      "namespace": "workflow_approvals",
+      "method": "decide",
+      "http": "POST /api/v2/workflow-approvals/{approvalId}/decision"
+    },
+    {
+      "operationId": "connectors.accounts.list",
+      "namespace": "connectors",
+      "method": "accounts_list",
+      "http": "GET /api/v2/connector-accounts",
+      "stream": "accounts_stream"
+    },
+    {
+      "operationId": "connectors.accounts.test",
+      "namespace": "connectors",
+      "method": "accounts_test",
+      "http": "POST /api/v2/connector-accounts/{accountId}/test"
+    },
+    {
+      "operationId": "connectors.accounts.disconnect",
+      "namespace": "connectors",
+      "method": "accounts_disconnect",
+      "http": "POST /api/v2/connector-accounts/{accountId}/disconnect"
+    },
+    {
+      "operationId": "connectors.items.list",
+      "namespace": "connectors",
+      "method": "items_list",
+      "http": "GET /api/v2/connector-accounts/{accountId}/items",
+      "stream": "items_stream"
+    },
+    {
+      "operationId": "connectors.operations.list",
+      "namespace": "connectors",
+      "method": "operations_list",
+      "http": "GET /api/v2/connector-operations",
+      "stream": "operations_stream"
+    },
+    {
+      "operationId": "connectors.import",
+      "namespace": "connectors",
+      "method": "import",
+      "http": "POST /api/v2/connector-imports"
+    },
+    {
+      "operationId": "connectors.send",
+      "namespace": "connectors",
+      "method": "send",
+      "http": "POST /api/v2/connector-sends"
+    },
+    {
+      "operationId": "connectors.export",
+      "namespace": "connectors",
+      "method": "export",
+      "http": "POST /api/v2/connector-exports"
+    },
+    {
+      "operationId": "connectors.generic.create",
+      "namespace": "connectors",
+      "method": "generic_create",
+      "http": "POST /api/v2/generic-http-connections"
+    },
+    {
+      "operationId": "connectors.generic.trigger",
+      "namespace": "connectors",
+      "method": "generic_trigger",
+      "http": "POST /api/v2/generic-http-triggers/{accountId}"
+    },
+    {
+      "operationId": "templates.list",
+      "namespace": "templates",
+      "method": "list",
+      "http": "GET /api/v2/templates",
+      "stream": "stream"
+    },
+    {
+      "operationId": "templates.create",
+      "namespace": "templates",
+      "method": "create",
+      "http": "POST /api/v2/templates"
+    },
+    {
+      "operationId": "templates.get",
+      "namespace": "templates",
+      "method": "get",
+      "http": "GET /api/v2/templates/{resourceId}"
+    },
+    {
+      "operationId": "templates.update",
+      "namespace": "templates",
+      "method": "update",
+      "http": "PATCH /api/v2/templates/{resourceId}"
+    },
+    {
+      "operationId": "templates.transition",
+      "namespace": "templates",
+      "method": "transition",
+      "http": "POST /api/v2/templates/{resourceId}/actions"
+    },
+    {
+      "operationId": "signature_requests.list",
+      "namespace": "signature_requests",
+      "method": "list",
+      "http": "GET /api/v2/signature-requests",
+      "stream": "stream"
+    },
+    {
+      "operationId": "signature_requests.create",
+      "namespace": "signature_requests",
+      "method": "create",
+      "http": "POST /api/v2/signature-requests"
+    },
+    {
+      "operationId": "signature_requests.get",
+      "namespace": "signature_requests",
+      "method": "get",
+      "http": "GET /api/v2/signature-requests/{resourceId}"
+    },
+    {
+      "operationId": "signature_requests.update",
+      "namespace": "signature_requests",
+      "method": "update",
+      "http": "PATCH /api/v2/signature-requests/{resourceId}"
+    },
+    {
+      "operationId": "signature_requests.transition",
+      "namespace": "signature_requests",
+      "method": "transition",
+      "http": "POST /api/v2/signature-requests/{resourceId}/actions"
+    },
+    {
+      "operationId": "annotations.list",
+      "namespace": "annotations",
+      "method": "list",
+      "http": "GET /api/v2/annotations",
+      "stream": "stream"
+    },
+    {
+      "operationId": "annotations.create",
+      "namespace": "annotations",
+      "method": "create",
+      "http": "POST /api/v2/annotations"
+    },
+    {
+      "operationId": "annotations.get",
+      "namespace": "annotations",
+      "method": "get",
+      "http": "GET /api/v2/annotations/{resourceId}"
+    },
+    {
+      "operationId": "annotations.update",
+      "namespace": "annotations",
+      "method": "update",
+      "http": "PATCH /api/v2/annotations/{resourceId}"
+    },
+    {
+      "operationId": "annotations.transition",
+      "namespace": "annotations",
+      "method": "transition",
+      "http": "POST /api/v2/annotations/{resourceId}/actions"
+    },
+    {
+      "operationId": "forms.list",
+      "namespace": "forms",
+      "method": "list",
+      "http": "GET /api/v2/forms",
+      "stream": "stream"
+    },
+    {
+      "operationId": "forms.create",
+      "namespace": "forms",
+      "method": "create",
+      "http": "POST /api/v2/forms"
+    },
+    {
+      "operationId": "forms.get",
+      "namespace": "forms",
+      "method": "get",
+      "http": "GET /api/v2/forms/{resourceId}"
+    },
+    {
+      "operationId": "forms.update",
+      "namespace": "forms",
+      "method": "update",
+      "http": "PATCH /api/v2/forms/{resourceId}"
+    },
+    {
+      "operationId": "forms.transition",
+      "namespace": "forms",
+      "method": "transition",
+      "http": "POST /api/v2/forms/{resourceId}/actions"
+    },
+    {
+      "operationId": "deal_rooms.list",
+      "namespace": "deal_rooms",
+      "method": "list",
+      "http": "GET /api/v2/deal-rooms",
+      "stream": "stream"
+    },
+    {
+      "operationId": "deal_rooms.create",
+      "namespace": "deal_rooms",
+      "method": "create",
+      "http": "POST /api/v2/deal-rooms"
+    },
+    {
+      "operationId": "deal_rooms.get",
+      "namespace": "deal_rooms",
+      "method": "get",
+      "http": "GET /api/v2/deal-rooms/{resourceId}"
+    },
+    {
+      "operationId": "deal_rooms.update",
+      "namespace": "deal_rooms",
+      "method": "update",
+      "http": "PATCH /api/v2/deal-rooms/{resourceId}"
+    },
+    {
+      "operationId": "deal_rooms.transition",
+      "namespace": "deal_rooms",
+      "method": "transition",
+      "http": "POST /api/v2/deal-rooms/{resourceId}/actions"
+    },
+    {
+      "operationId": "embeds.list",
+      "namespace": "embeds",
+      "method": "list",
+      "http": "GET /api/v2/embeds",
+      "stream": "stream"
+    },
+    {
+      "operationId": "embeds.create",
+      "namespace": "embeds",
+      "method": "create",
+      "http": "POST /api/v2/embeds"
+    },
+    {
+      "operationId": "embeds.get",
+      "namespace": "embeds",
+      "method": "get",
+      "http": "GET /api/v2/embeds/{resourceId}"
+    },
+    {
+      "operationId": "embeds.update",
+      "namespace": "embeds",
+      "method": "update",
+      "http": "PATCH /api/v2/embeds/{resourceId}"
+    },
+    {
+      "operationId": "embeds.transition",
+      "namespace": "embeds",
+      "method": "transition",
+      "http": "POST /api/v2/embeds/{resourceId}/actions"
+    },
+    {
+      "operationId": "document-versions.list",
+      "namespace": "document_versions",
+      "method": "list",
+      "http": "GET /api/v2/documents/{documentId}/versions",
+      "stream": "stream"
+    },
+    {
+      "operationId": "document-versions.get",
+      "namespace": "document_versions",
+      "method": "get",
+      "http": "GET /api/v2/documents/{documentId}/versions/{versionId}"
+    },
+    {
+      "operationId": "document-versions.download",
+      "namespace": "document_versions",
+      "method": "download",
+      "http": "GET /api/v2/documents/{documentId}/versions/{versionId}/content"
+    },
+    {
+      "operationId": "document-versions.render-page",
+      "namespace": "document_versions",
+      "method": "render_page",
+      "http": "GET /api/v2/documents/{documentId}/versions/{versionId}/pages/{page}/render"
+    },
+    {
+      "operationId": "document-analytics.get",
+      "namespace": "document_analytics",
+      "method": "get",
+      "http": "GET /api/v2/documents/{documentId}/analytics"
+    },
+    {
+      "operationId": "keys.list",
+      "namespace": "keys",
+      "method": "list",
+      "http": "GET /api/v2/keys",
+      "stream": "stream"
+    },
+    {
+      "operationId": "keys.create",
+      "namespace": "keys",
+      "method": "create",
+      "http": "POST /api/v2/keys"
+    },
+    {
+      "operationId": "keys.revoke",
+      "namespace": "keys",
+      "method": "revoke",
+      "http": "POST /api/v2/keys/{keyId}/revoke"
+    },
+    {
+      "operationId": "keys.rotate",
+      "namespace": "keys",
+      "method": "rotate",
+      "http": "POST /api/v2/keys/{keyId}/rotate"
+    },
+    {
+      "operationId": "usage.get",
+      "namespace": "usage",
+      "method": "get",
+      "http": "GET /api/v2/usage"
+    },
+    {
+      "operationId": "logs.list",
+      "namespace": "logs",
+      "method": "list",
+      "http": "GET /api/v2/logs",
+      "stream": "stream"
+    },
+    {
+      "operationId": "rooms.list",
+      "namespace": "rooms",
+      "method": "list",
+      "http": "GET /api/v2/rooms"
+    },
+    {
+      "operationId": "rooms.create",
+      "namespace": "rooms",
+      "method": "create",
+      "http": "POST /api/v2/rooms"
+    },
+    {
+      "operationId": "rooms.get",
+      "namespace": "rooms",
+      "method": "get",
+      "http": "GET /api/v2/rooms/{roomId}"
+    },
+    {
+      "operationId": "rooms.contents",
+      "namespace": "rooms",
+      "method": "contents",
+      "http": "GET /api/v2/rooms/{roomId}/contents"
+    },
+    {
+      "operationId": "rooms.transition",
+      "namespace": "rooms",
+      "method": "transition",
+      "http": "POST /api/v2/rooms/{roomId}/actions"
+    },
+    {
+      "operationId": "rooms.folders.create",
+      "namespace": "rooms",
+      "method": "folders_create",
+      "http": "POST /api/v2/rooms/{roomId}/folders"
+    },
+    {
+      "operationId": "rooms.folders.update",
+      "namespace": "rooms",
+      "method": "folders_update",
+      "http": "PATCH /api/v2/rooms/{roomId}/folders/{folderId}"
+    },
+    {
+      "operationId": "rooms.documents.add",
+      "namespace": "rooms",
+      "method": "documents_add",
+      "http": "POST /api/v2/rooms/{roomId}/documents"
+    },
+    {
+      "operationId": "rooms.documents.update",
+      "namespace": "rooms",
+      "method": "documents_update",
+      "http": "PATCH /api/v2/rooms/{roomId}/documents/{roomDocumentId}"
+    },
+    {
+      "operationId": "rooms.participants.add",
+      "namespace": "rooms",
+      "method": "participants_add",
+      "http": "POST /api/v2/rooms/{roomId}/participants"
+    },
+    {
+      "operationId": "rooms.participants.update",
+      "namespace": "rooms",
+      "method": "participants_update",
+      "http": "PATCH /api/v2/rooms/{roomId}/participants/{participantId}"
+    },
+    {
+      "operationId": "rooms.permissions.set",
+      "namespace": "rooms",
+      "method": "permissions_set",
+      "http": "POST /api/v2/rooms/{roomId}/permissions"
+    },
+    {
+      "operationId": "rooms.permissions.revoke",
+      "namespace": "rooms",
+      "method": "permissions_revoke",
+      "http": "DELETE /api/v2/rooms/{roomId}/permissions/{permissionId}"
+    },
+    {
+      "operationId": "rooms.requests.create",
+      "namespace": "rooms",
+      "method": "requests_create",
+      "http": "POST /api/v2/rooms/{roomId}/requests"
+    },
+    {
+      "operationId": "rooms.questions.create",
+      "namespace": "rooms",
+      "method": "questions_create",
+      "http": "POST /api/v2/rooms/{roomId}/questions"
+    },
+    {
+      "operationId": "rooms.questions.answer",
+      "namespace": "rooms",
+      "method": "questions_answer",
+      "http": "POST /api/v2/rooms/{roomId}/questions/{questionId}/answers"
+    },
+    {
+      "operationId": "rooms.analytics",
+      "namespace": "rooms",
+      "method": "analytics",
+      "http": "GET /api/v2/rooms/{roomId}/analytics"
+    },
+    {
+      "operationId": "portals.list",
+      "namespace": "portals",
+      "method": "list",
+      "http": "GET /api/v2/portals"
+    },
+    {
+      "operationId": "portals.create",
+      "namespace": "portals",
+      "method": "create",
+      "http": "POST /api/v2/portals"
+    },
+    {
+      "operationId": "portals.get",
+      "namespace": "portals",
+      "method": "get",
+      "http": "GET /api/v2/portals/{portalId}"
+    },
+    {
+      "operationId": "portals.update",
+      "namespace": "portals",
+      "method": "update",
+      "http": "PATCH /api/v2/portals/{portalId}"
+    },
+    {
+      "operationId": "portals.publish",
+      "namespace": "portals",
+      "method": "publish",
+      "http": "POST /api/v2/portals/{portalId}/actions"
+    },
+    {
+      "operationId": "portals.rooms.add",
+      "namespace": "portals",
+      "method": "rooms_add",
+      "http": "POST /api/v2/portals/{portalId}/rooms"
+    },
+    {
+      "operationId": "portals.announcements.create",
+      "namespace": "portals",
+      "method": "announcements_create",
+      "http": "POST /api/v2/portals/{portalId}/announcements"
+    },
+    {
+      "operationId": "portals.resources.create",
+      "namespace": "portals",
+      "method": "resources_create",
+      "http": "POST /api/v2/portals/{portalId}/resources"
+    },
+    {
+      "operationId": "portals.analytics",
+      "namespace": "portals",
+      "method": "analytics",
+      "http": "GET /api/v2/portals/{portalId}/analytics"
+    },
+    {
+      "operationId": "embed-sessions.create",
+      "namespace": "embed_sessions",
+      "method": "create",
+      "http": "POST /api/v2/embed-sessions"
+    },
+    {
+      "operationId": "embed-sessions.get",
+      "namespace": "embed_sessions",
+      "method": "get",
+      "http": "GET /api/v2/embed-sessions/{sessionId}"
+    },
+    {
+      "operationId": "embed-sessions.refresh",
+      "namespace": "embed_sessions",
+      "method": "refresh",
+      "http": "POST /api/v2/embed-sessions/{sessionId}/refresh"
+    },
+    {
+      "operationId": "embed-sessions.revoke",
+      "namespace": "embed_sessions",
+      "method": "revoke",
+      "http": "POST /api/v2/embed-sessions/{sessionId}/revoke"
+    },
+    {
+      "operationId": "esign.levels",
+      "namespace": "esign",
+      "method": "levels",
+      "http": "GET /api/v2/esign/levels"
+    },
+    {
+      "operationId": "esign.envelopes.list",
+      "namespace": "esign",
+      "method": "envelopes_list",
+      "http": "GET /api/v2/esign/envelopes",
+      "stream": "envelopes_stream"
+    },
+    {
+      "operationId": "esign.envelopes.create",
+      "namespace": "esign",
+      "method": "envelopes_create",
+      "http": "POST /api/v2/esign/envelopes"
+    },
+    {
+      "operationId": "esign.envelopes.get",
+      "namespace": "esign",
+      "method": "envelopes_get",
+      "http": "GET /api/v2/esign/envelopes/{envelopeId}"
+    },
+    {
+      "operationId": "esign.envelopes.cancel",
+      "namespace": "esign",
+      "method": "envelopes_cancel",
+      "http": "POST /api/v2/esign/envelopes/{envelopeId}/cancel"
+    },
+    {
+      "operationId": "esign.envelopes.certificate",
+      "namespace": "esign",
+      "method": "envelopes_certificate",
+      "http": "GET /api/v2/esign/envelopes/{envelopeId}/certificate"
+    },
+    {
+      "operationId": "esign.validate",
+      "namespace": "esign",
+      "method": "validate",
+      "http": "POST /api/v2/esign/validate"
+    }
+  ],
+  "tools": [
+    {
+      "toolId": "add-page-numbers",
+      "method": "add_page_numbers",
+      "params": "AddPageNumbersParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "add-watermark",
+      "method": "add_watermark",
+      "params": "AddWatermarkParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "edit-metadata",
+      "method": "edit_metadata",
+      "params": "EditMetadataParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "check-pdf",
+      "method": "check_pdf",
+      "params": "CheckPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "compress-pdf",
+      "method": "compress_pdf",
+      "params": "CompressPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "crop-pdf",
+      "method": "crop_pdf",
+      "params": "CropPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "flatten-pdf",
+      "method": "flatten_pdf",
+      "params": "FlattenPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "merge-pdf",
+      "method": "merge_pdf",
+      "params": "MergePdfParams",
+      "minFiles": 2,
+      "maxFiles": 30
+    },
+    {
+      "toolId": "n-up-pdf",
+      "method": "n_up_pdf",
+      "params": "NUpPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "ocr-pdf",
+      "method": "ocr_pdf",
+      "params": "OcrPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "organize-pdf",
+      "method": "organize_pdf",
+      "params": "OrganizePdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-table-extraction",
+      "method": "pdf_table_extraction",
+      "params": "PdfTableExtractionParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "protect-pdf",
+      "method": "protect_pdf",
+      "params": "ProtectPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "redact-pdf",
+      "method": "redact_pdf",
+      "params": "RedactPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "repair-pdf",
+      "method": "repair_pdf",
+      "params": "RepairPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "rotate-pdf",
+      "method": "rotate_pdf",
+      "params": "RotatePdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "sanitize-pdf",
+      "method": "sanitize_pdf",
+      "params": "SanitizePdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "scale-pdf",
+      "method": "scale_pdf",
+      "params": "ScalePdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "sign-pdf",
+      "method": "sign_pdf",
+      "params": "SignPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "split-pdf",
+      "method": "split_pdf",
+      "params": "SplitPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "unlock-pdf",
+      "method": "unlock_pdf",
+      "params": "UnlockPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "csv-to-pdf",
+      "method": "csv_to_pdf",
+      "params": "CsvToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "excel-to-pdf",
+      "method": "excel_to_pdf",
+      "params": "ExcelToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "image-to-pdf",
+      "method": "image_to_pdf",
+      "params": "ImageToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 50
+    },
+    {
+      "toolId": "json-to-pdf",
+      "method": "json_to_pdf",
+      "params": "JsonToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "markdown-to-pdf",
+      "method": "markdown_to_pdf",
+      "params": "MarkdownToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-chunks",
+      "method": "pdf_to_chunks",
+      "params": "PdfToChunksParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-epub",
+      "method": "pdf_to_epub",
+      "params": "PdfToEpubParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-excel",
+      "method": "pdf_to_excel",
+      "params": "PdfToExcelParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-html",
+      "method": "pdf_to_html",
+      "params": "PdfToHtmlParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-images",
+      "method": "pdf_to_images",
+      "params": "PdfToImagesParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-json",
+      "method": "pdf_to_json",
+      "params": "PdfToJsonParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-markdown",
+      "method": "pdf_to_markdown",
+      "params": "PdfToMarkdownParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-powerpoint",
+      "method": "pdf_to_powerpoint",
+      "params": "PdfToPowerpointParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-text",
+      "method": "pdf_to_text",
+      "params": "PdfToTextParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdf-to-word",
+      "method": "pdf_to_word",
+      "params": "PdfToWordParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "pdfa-conversion",
+      "method": "pdfa_conversion",
+      "params": "PdfaConversionParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "powerpoint-to-pdf",
+      "method": "powerpoint_to_pdf",
+      "params": "PowerpointToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "svg-to-pdf",
+      "method": "svg_to_pdf",
+      "params": "SvgToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "text-to-pdf",
+      "method": "text_to_pdf",
+      "params": "TextToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "web-capture",
+      "method": "web_capture",
+      "params": "WebCaptureParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "word-to-pdf",
+      "method": "word_to_pdf",
+      "params": "WordToPdfParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "convert-from-jpg",
+      "method": "convert_from_jpg",
+      "params": "ConvertFromJpgParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "convert-to-jpg",
+      "method": "convert_to_jpg",
+      "params": "ConvertToJpgParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "crop-image",
+      "method": "crop_image",
+      "params": "CropImageParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "image-metadata",
+      "method": "image_metadata",
+      "params": "ImageMetadataParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "resize-image",
+      "method": "resize_image",
+      "params": "ResizeImageParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "rotate-image",
+      "method": "rotate_image",
+      "params": "RotateImageParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    },
+    {
+      "toolId": "watermark-image",
+      "method": "watermark_image",
+      "params": "WatermarkImageParams",
+      "minFiles": 1,
+      "maxFiles": 1
+    }
+  ],
+  "events": [
+    "com.wellfriend.document.version.created.v2",
+    "com.wellfriend.document-operation.completed.v2",
+    "com.wellfriend.document-operation.failed.v2",
+    "com.wellfriend.document-operation.canceled.v2",
+    "com.wellfriend.document-chain.completed.v2",
+    "com.wellfriend.document-chain.failed.v2",
+    "com.wellfriend.document-chain.canceled.v2",
+    "com.wellfriend.secure-link.created.v2",
+    "com.wellfriend.secure-link.revoked.v2",
+    "com.wellfriend.workflow.published.v2",
+    "com.wellfriend.workflow-run.started.v2",
+    "com.wellfriend.workflow-run.completed.v2",
+    "com.wellfriend.workflow-run.failed.v2",
+    "com.wellfriend.workflow-run.cancelled.v2",
+    "com.wellfriend.workflow-approval.decided.v2",
+    "com.wellfriend.connector.operation.started.v2",
+    "com.wellfriend.connector.operation.completed.v2",
+    "com.wellfriend.connector.operation.failed.v2",
+    "com.wellfriend.generic-http.received.v2",
+    "com.wellfriend.webhook.test.v2",
+    "com.wellfriend.webhook.endpoint.failing.v2",
+    "com.wellfriend.webhook.endpoint.disabled.v2",
+    "com.wellfriend.document.ai_operation.completed.v1",
+    "com.wellfriend.document.ai_operation.failed.v1",
+    "com.wellfriend.room.task.created.v1",
+    "com.wellfriend.room.task.completed.v1",
+    "com.wellfriend.room.request.created.v1",
+    "com.wellfriend.room.request.submitted.v1",
+    "com.wellfriend.room.request.satisfied.v1",
+    "com.wellfriend.room.request.reopened.v1",
+    "com.wellfriend.room.question.created.v1",
+    "com.wellfriend.room.question.assigned.v1",
+    "com.wellfriend.room.question.answered.v1",
+    "com.wellfriend.room.question.closed.v1",
+    "com.wellfriend.portal.published.v1",
+    "com.wellfriend.portal.announcement.created.v1",
+    "com.wellfriend.template.created.v2",
+    "com.wellfriend.template.updated.v2",
+    "com.wellfriend.template.publish.v2",
+    "com.wellfriend.template.archive.v2",
+    "com.wellfriend.signature_request.created.v2",
+    "com.wellfriend.signature_request.updated.v2",
+    "com.wellfriend.signature_request.activate.v2",
+    "com.wellfriend.signature_request.complete.v2",
+    "com.wellfriend.signature_request.cancel.v2",
+    "com.wellfriend.annotation.created.v2",
+    "com.wellfriend.annotation.updated.v2",
+    "com.wellfriend.annotation.resolve.v2",
+    "com.wellfriend.annotation.reopen.v2",
+    "com.wellfriend.annotation.archive.v2",
+    "com.wellfriend.form.created.v2",
+    "com.wellfriend.form.updated.v2",
+    "com.wellfriend.form.publish.v2",
+    "com.wellfriend.form.close.v2",
+    "com.wellfriend.form.archive.v2",
+    "com.wellfriend.deal_room.created.v2",
+    "com.wellfriend.deal_room.updated.v2",
+    "com.wellfriend.deal_room.activate.v2",
+    "com.wellfriend.deal_room.archive.v2",
+    "com.wellfriend.portal.created.v2",
+    "com.wellfriend.portal.updated.v2",
+    "com.wellfriend.portal.publish.v2",
+    "com.wellfriend.portal.archive.v2",
+    "com.wellfriend.embed.created.v2",
+    "com.wellfriend.embed.updated.v2",
+    "com.wellfriend.embed.activate.v2",
+    "com.wellfriend.embed.revoke.v2",
+    "com.wellfriend.secure_link.created.v1",
+    "com.wellfriend.secure_link.revoked.v1",
+    "com.wellfriend.secure_link.recipients_added.v1",
+    "com.wellfriend.secure_link.version_updated.v1",
+    "com.wellfriend.secure_link.password_rotated.v1",
+    "com.wellfriend.workflow.created.v1",
+    "com.wellfriend.workflow.draft.updated.v1",
+    "com.wellfriend.workflow.published.v1",
+    "com.wellfriend.workflow.run.started.v1",
+    "com.wellfriend.workflow.run.succeeded.v1",
+    "com.wellfriend.workflow.run.failed.v1",
+    "com.wellfriend.workflow.run.cancelled.v1",
+    "com.wellfriend.workflow.step.completed.v1",
+    "com.wellfriend.workflow.step.retry.scheduled.v1",
+    "com.wellfriend.workflow.approval.approve.v1",
+    "com.wellfriend.workflow.approval.reject.v1",
+    "com.wellfriend.form.created.v1",
+    "com.wellfriend.form.published.v1",
+    "com.wellfriend.form.started.v1",
+    "com.wellfriend.form.submitted.v1",
+    "com.wellfriend.form.accepted.v1",
+    "com.wellfriend.form.rejected.v1",
+    "com.wellfriend.form.export.queued.v1",
+    "com.wellfriend.form.export.completed.v1",
+    "com.wellfriend.form.export.failed.v1",
+    "com.wellfriend.annotation.created.v1",
+    "com.wellfriend.annotation.updated.v1",
+    "com.wellfriend.annotation.reply.created.v1",
+    "com.wellfriend.annotation.resolved.v1",
+    "com.wellfriend.annotation.reopened.v1",
+    "com.wellfriend.annotation.migration.proposed.v1",
+    "com.wellfriend.annotation.migration.reviewed.v1",
+    "com.wellfriend.annotation.export.queued.v1",
+    "com.wellfriend.annotation.export.completed.v1",
+    "com.wellfriend.annotation.export.failed.v1",
+    "com.wellfriend.signature.request.created.v1",
+    "com.wellfriend.signature.request.cancelled.v1",
+    "com.wellfriend.signature.request.evidence_finalized.v1",
+    "com.wellfriend.signature.recipient.viewed.v1",
+    "com.wellfriend.signature.recipient.challenge_sent.v1",
+    "com.wellfriend.signature.recipient.verified.v1",
+    "com.wellfriend.signature.recipient.signing_failed.v1",
+    "com.wellfriend.signature.recipient.signed.v1",
+    "com.wellfriend.signature.recipient.signature_validated.v1",
+    "com.wellfriend.signature.validation.requested.v1",
+    "com.wellfriend.signature.validation.failed.v1",
+    "com.wellfriend.signature.validation.completed.v1",
+    "com.wellfriend.signature.provider_credential.created.v1",
+    "com.wellfriend.document.template.published.v1",
+    "com.wellfriend.document.template.archived.v1",
+    "com.wellfriend.document.editor.published.v1",
+    "com.wellfriend.document.editor.pdf.transaction.applied.v1",
+    "com.wellfriend.mcp.invocation.v1",
+    "com.wellfriend.connector.account.disconnected.v1",
+    "com.wellfriend.connector.operation.started.v1",
+    "com.wellfriend.connector.operation.completed.v1",
+    "com.wellfriend.connector.operation.failed.v1",
+    "com.wellfriend.connector.operation.outcome_uncertain.v1",
+    "com.wellfriend.agent.identity.created.v1",
+    "com.wellfriend.agent.identity.revoked.v1",
+    "com.wellfriend.agent.run.created.v1",
+    "com.wellfriend.agent.run.dry_run_completed.v1",
+    "com.wellfriend.agent.approval.approved.v1",
+    "com.wellfriend.agent.approval.rejected.v1",
+    "com.wellfriend.agent.tool.completed.v1",
+    "com.wellfriend.agent.tool.failed.v1",
+    "com.wellfriend.intelligence.extraction_schema.published.v1",
+    "com.wellfriend.intelligence.assembly_template.published.v1",
+    "com.wellfriend.intelligence.translation_glossary.published.v1",
+    "com.wellfriend.intelligence.case_file.created.v1",
+    "com.wellfriend.intelligence.run.cancelled.v1",
+    "com.wellfriend.intelligence.review.completed.v1",
+    "com.wellfriend.intelligence.normalisation.completed.v1",
+    "com.wellfriend.intelligence.intake.completed.v1",
+    "com.wellfriend.intelligence.extraction.completed.v1",
+    "com.wellfriend.intelligence.comparison.completed.v1",
+    "com.wellfriend.intelligence.reconciliation.completed.v1",
+    "com.wellfriend.intelligence.completeness.completed.v1",
+    "com.wellfriend.intelligence.qa.completed.v1",
+    "com.wellfriend.intelligence.redaction.completed.v1",
+    "com.wellfriend.intelligence.risk.completed.v1",
+    "com.wellfriend.intelligence.assembly.completed.v1",
+    "com.wellfriend.intelligence.translation.completed.v1",
+    "com.wellfriend.intelligence.case_analysis.completed.v1",
+    "com.wellfriend.intelligence.indexing.completed.v1",
+    "com.wellfriend.intelligence.document.classified.v1",
+    "com.wellfriend.intelligence.extraction.review_required.v1",
+    "com.wellfriend.intelligence.comparison.material_change.v1",
+    "com.wellfriend.intelligence.reconciliation.exception.v1",
+    "com.wellfriend.intelligence.reconciliation.exception_found.v1",
+    "com.wellfriend.intelligence.completeness.failed.v1",
+    "com.wellfriend.intelligence.risk.finding.v1",
+    "com.wellfriend.intelligence.redaction.ready_for_review.v1",
+    "com.wellfriend.room.created.v1",
+    "com.wellfriend.room.internal_review_requested.v1",
+    "com.wellfriend.room.open.v1",
+    "com.wellfriend.room.paused.v1",
+    "com.wellfriend.room.closed.v1",
+    "com.wellfriend.room.archived.v1",
+    "com.wellfriend.room.archive.created.v1",
+    "com.wellfriend.room.folder.created.v1",
+    "com.wellfriend.room.folder.updated.v1",
+    "com.wellfriend.room.document.added.v1",
+    "com.wellfriend.room.document.updated.v1",
+    "com.wellfriend.room.group.created.v1",
+    "com.wellfriend.room.action_plan.created.v1",
+    "com.wellfriend.room.task.updated.v1",
+    "com.wellfriend.room.task.dependency_added.v1",
+    "com.wellfriend.room.task.dependency_removed.v1",
+    "com.wellfriend.room.question.reopened.v1",
+    "com.wellfriend.room.question.updated.v1",
+    "com.wellfriend.room.request.updated.v1",
+    "com.wellfriend.room.request.evidence_rejected.v1",
+    "com.wellfriend.portal.created.v1",
+    "com.wellfriend.portal.updated.v1",
+    "com.wellfriend.portal.room.added.v1",
+    "com.wellfriend.portal.resource.created.v1",
+    "com.wellfriend.webhook.test.v1"
+  ]
+}

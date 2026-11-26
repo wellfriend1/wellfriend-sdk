@@ -1,0 +1,50 @@
+[package]
+name = "wellfriend-document-sdk"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+description = "Official async Rust SDK for the Wellfriend document API: typed document tools, pipelines, streaming uploads and downloads, retries and webhook verification."
+repository = "https://github.com/wellfriend1/wellfriend-sdk"
+homepage = "https://wellfriend.dev/docs/sdk-cli/rust"
+documentation = "https://docs.rs/wellfriend-document-sdk"
+readme = "README.md"
+keywords = ["wellfriend", "pdf", "document", "ocr", "api"]
+categories = ["api-bindings", "web-programming::http-client", "asynchronous"]
+include = ["src/**/*.rs", "src/generated/manifest.json", "build.rs", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[lib]
+name = "wellfriend"
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hmac = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "http2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1.38", features = ["fs", "io-util", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+ed25519-dalek = { version = "2", optional = true, default-features = false, features = ["std"] }
+
+[features]
+default = []
+## Verify webhooks of endpoints that use the ED25519 signature scheme.
+ed25519 = ["dep:ed25519-dalek"]
+
+[dev-dependencies]
+tokio = { version = "1.38", features = ["macros", "rt-multi-thread", "fs", "io-util", "sync", "time"] }
+wiremock = "0.6"
+
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
+
+[workspace]
